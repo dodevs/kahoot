@@ -1,6 +1,8 @@
+/* Import Retro Fonts - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -8,21 +10,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-heading);
+  --font-arcade: 'Press Start 2P', cursive;
+  --font-terminal: 'VT323', monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,92 +30,416 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Retro Arcade Color Palette */
+  --background: #0a0a0f;
+  --foreground: #e0e0e0;
+  --card: #12121a;
+  --card-foreground: #e0e0e0;
+  --popover: #151520;
+  --popover-foreground: #e0e0e0;
+  
+  /* Neon Colors */
+  --primary: #ff00ff;
+  --primary-foreground: #0a0a0f;
+  --secondary: #00ffff;
+  --secondary-foreground: #0a0a0f;
+  --accent: #39ff14;
+  --accent-foreground: #0a0a0f;
+  --muted: #1a1a2e;
+  --muted-foreground: #8888a0;
+  --destructive: #ff0040;
+  --border: #2a2a3e;
+  --input: #1a1a2e;
+  --ring: #ff00ff;
+  
+  /* Additional neon colors */
+  --neon-pink: #ff00ff;
+  --neon-cyan: #00ffff;
+  --neon-green: #39ff14;
+  --neon-yellow: #ffff00;
+  --neon-orange: #ff6600;
+  --neon-purple: #9d00ff;
+  
+  /* Glow effects */
+  --glow-primary: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+  --glow-cyan: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff;
+  --glow-green: 0 0 10px #39ff14, 0 0 20px #39ff14, 0 0 40px #39ff14;
+  --glow-yellow: 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 40px #ffff00;
+  --glow-orange: 0 0 10px #ff6600, 0 0 20px #ff6600, 0 0 40px #ff6600;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #050508;
+  --foreground: #e0e0e0;
+  --card: #0c0c14;
+  --card-foreground: #e0e0e0;
+  --popover: #101018;
+  --popover-foreground: #e0e0e0;
+  --primary: #ff00ff;
+  --primary-foreground: #0a0a0f;
+  --secondary: #00ffff;
+  --secondary-foreground: #0a0a0f;
+  --accent: #39ff14;
+  --accent-foreground: #0a0a0f;
+  --muted: #151525;
+  --muted-foreground: #777799;
+  --destructive: #ff0040;
+  --border: #252538;
+  --input: #151525;
+  --ring: #ff00ff;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  
   body {
     @apply bg-background text-foreground;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    line-height: 1.4;
+    background-color: #0a0a0f;
+    background-image: 
+      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
   }
+  
   html {
     @apply font-sans;
   }
+}
+
+/* Arcade Heading Style */
+.arcade-title {
+  font-family: 'Press Start 2P', cursive;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+/* Neon Text Effects */
+.text-neon-pink {
+  color: #ff00ff;
+  text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+}
+
+.text-neon-cyan {
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff;
+}
+
+.text-neon-green {
+  color: #39ff14;
+  text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14, 0 0 40px #39ff14;
+}
+
+.text-neon-yellow {
+  color: #ffff00;
+  text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 40px #ffff00;
+}
+
+.text-neon-orange {
+  color: #ff6600;
+  text-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600, 0 0 20px #ff6600, 0 0 40px #ff6600;
+}
+
+/* Glow Borders */
+.border-glow-pink {
+  border: 2px solid #ff00ff;
+  box-shadow: 0 0 10px #ff00ff, inset 0 0 10px rgba(255, 0, 255, 0.2);
+}
+
+.border-glow-cyan {
+  border: 2px solid #00ffff;
+  box-shadow: 0 0 10px #00ffff, inset 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.border-glow-green {
+  border: 2px solid #39ff14;
+  box-shadow: 0 0 10px #39ff14, inset 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+.border-glow-yellow {
+  border: 2px solid #ffff00;
+  box-shadow: 0 0 10px #ffff00, inset 0 0 10px rgba(255, 255, 0, 0.2);
+}
+
+/* Arcade Button Style */
+.arcade-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 16px 24px;
+  background: linear-gradient(180deg, #2a2a3e 0%, #1a1a2e 100%);
+  border: 3px solid;
+  border-image: linear-gradient(180deg, #ff00ff, #9d00ff) 1;
+  color: #ff00ff;
+  text-shadow: 0 0 5px #ff00ff;
+  box-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.5),
+    0 6px 0 #1a1a2e,
+    0 8px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.1s ease;
+  cursor: pointer;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.arcade-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.8),
+    0 6px 0 #1a1a2e,
+    0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.arcade-btn:active {
+  transform: translateY(4px);
+  box-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.5),
+    0 2px 0 #1a1a2e,
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.arcade-btn-cyan {
+  border-image: linear-gradient(180deg, #00ffff, #0088aa) 1;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.5),
+    0 6px 0 #1a1a2e,
+    0 8px 10px rgba(0, 0, 0, 0.5);
+}
+
+.arcade-btn-green {
+  border-image: linear-gradient(180deg, #39ff14, #228b00) 1;
+  color: #39ff14;
+  text-shadow: 0 0 5px #39ff14;
+  box-shadow: 
+    0 0 10px rgba(57, 255, 20, 0.5),
+    0 6px 0 #1a1a2e,
+    0 8px 10px rgba(0, 0, 0, 0.5);
+}
+
+.arcade-btn-yellow {
+  border-image: linear-gradient(180deg, #ffff00, #ccaa00) 1;
+  color: #ffff00;
+  text-shadow: 0 0 5px #ffff00;
+  box-shadow: 
+    0 0 10px rgba(255, 255, 0, 0.5),
+    0 6px 0 #1a1a2e,
+    0 8px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Arcade Card */
+.arcade-card {
+  background: linear-gradient(135deg, #12121a 0%, #0c0c14 100%);
+  border: 2px solid #2a2a3e;
+  box-shadow: 
+    0 0 20px rgba(157, 0, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.arcade-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff00ff, transparent);
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: relative;
+  overflow-y: auto;
+}
+
+.scanlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.3) 2px,
+    rgba(0, 0, 0, 0.3) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Flicker Animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+  52% { opacity: 0.8; }
+  54% { opacity: 0.95; }
+  90% { opacity: 0.98; }
+  92% { opacity: 0.85; }
+  94% { opacity: 0.98; }
+}
+
+.text-flicker {
+  animation: flicker 4s infinite;
+}
+
+/* Pulse Glow Animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.8), 0 0 60px rgba(255, 0, 255, 0.5);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.marquee {
+  animation: marquee 15s linear infinite;
+  white-space: nowrap;
+}
+
+/* Arcade Input */
+.arcade-input {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  background: #0a0a0f;
+  border: 2px solid #2a2a3e;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+}
+
+.arcade-input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+/* Arcade Badge */
+.arcade-badge {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  padding: 6px 10px;
+  background: #ff00ff;
+  color: #0a0a0f;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px #ff00ff;
+}
+
+/* Glitch Text Effect */
+@keyframes glitch {
+  0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(0); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00ff;
+  animation: glitch 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: 2px 0 #00ffff;
+  animation: glitch 2s infinite linear alternate-reverse;
+}
+
+/* Retro Grid Background */
+.retro-grid {
+  background-image: 
+    linear-gradient(rgba(255, 0, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  position: relative;
+}
+
+.retro-grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, #0a0a0f 70%);
+  pointer-events: none;
+}
+
+/* Terminal Cursor */
+.terminal-cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: #00ffff;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Score Display */
+.score-display {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  color: #39ff14;
+  text-shadow: 0 0 10px #39ff14;
+  letter-spacing: 2px;
+}
+
+/* High Score Table */
+.high-score-row:nth-child(odd) {
+  background: rgba(157, 0, 255, 0.1);
+}
+
+.high-score-row:nth-child(even) {
+  background: rgba(0, 255, 255, 0.1);
 }
